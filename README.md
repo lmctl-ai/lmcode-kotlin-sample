@@ -1,5 +1,7 @@
 # lmcode Kotlin shop sample
 
+Documentation: [Quick reference](https://www.lmctl.com/tools/lmcode-kotlin-sample/) | [LLM skill](https://www.lmctl.com/tools/lmcode-kotlin-sample/skill.html) | [Guide](https://www.lmctl.com/tools/lmcode-kotlin-sample/guide.html) | [Reference](https://www.lmctl.com/tools/lmcode-kotlin-sample/reference.html)
+
 **Agent entry point:** this is a concise, idiomatic Kotlin host for the lmcode VM. It uses the checked-in Java SDK in [vendor/lmcode-java](vendor/lmcode-java) and the portable canonical corpus in [sample-suite](sample-suite); no sibling checkout is required to build or test it.
 
 ```sh
