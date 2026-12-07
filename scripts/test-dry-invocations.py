@@ -9,6 +9,8 @@ import tempfile
 
 root = Path(__file__).resolve().parents[1]
 host = str(Path(sys.argv[1]).resolve())
+if os.name == "nt" and not Path(host).suffix and Path(host + ".cmd").is_file():
+    host += ".cmd"
 program = (root / "sample-suite/bytecode/014-ledger-methods.dslb").resolve()
 expected_real = (root / "sample-suite/expected/014-ledger-methods.out").read_bytes()
 with tempfile.TemporaryDirectory(prefix="lmcode-jvm-dry-") as tmp:

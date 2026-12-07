@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(prefix='sample bytes ') as scratch:
     source.write_text('program = _lmcode_ schema=' + json.dumps((root / 'sample-suite/sample.dsl.json').as_posix()) + ' out=ARGV[0];\n'
                       'ledger.note(file_read(sample_tmp() + "/note.bin"));\n'
                       'end _lmcode_\n', encoding='utf-8')
-    subprocess.run([compiler, '--no-preflight', str(source), str(bytecode)], check=True)
+    subprocess.run([compiler, str(source), str(bytecode)], check=True)
     result = subprocess.run([*sys.argv[1:], '--lmcode', str(bytecode)],
                             env=dict(os.environ, SAMPLE_TMP=scratch), capture_output=True, timeout=30)
     expected = b'{"ok": true, "result": {"balance": 0, "entries": 0, "note": "\\u0000\\u0008\\u000c\\t\\r\\n\\"\\\\\xff\xc3\xa9", "entries_called": 0}}\n'

@@ -52,7 +52,7 @@ jobs:
         env:
           RUN_NATIVE: '1'
         run: |
-          lmscript --no-preflight test.lms
+          lmscript test.lms
           [[ "$('build/lmcode-kotlin-sample${{ matrix.ext }}' --version | tr -d '\r')" == "lmcode-kotlin-sample $SAMPLE_VERSION" ]]
           mkdir -p dist
           cp 'build/lmcode-kotlin-sample${{ matrix.ext }}' 'dist/lmcode-kotlin-sample-${{ matrix.label }}${{ matrix.ext }}'
