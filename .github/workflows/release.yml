@@ -44,6 +44,10 @@ jobs:
       - name: Install lmctl and native build prerequisites
         run: |
           npm install -g @lmctl-ai/lmctl
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            # Python test scripts spawn LMSCRIPT_BIN; on Windows only the npm .cmd shim is executable.
+            echo "LMSCRIPT_BIN=$(npm prefix -g)/lmscript.cmd" >> "$GITHUB_ENV"
+          fi
           if [[ "$RUNNER_OS" == Linux ]]; then
             sudo apt-get update -qq
             sudo apt-get install -y zlib1g-dev
