@@ -4,6 +4,13 @@
 
 Start with `durable-memory/index.md`.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmcode-kotlin-sample
+depends_on: lmctl-ai/lmcode-java
+```
+
 ## Build and test
 
 - `mvn package -DskipTests` builds; `./bin/lmcode-kotlin-sample --version` smoke-tests.
